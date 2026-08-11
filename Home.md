@@ -28,6 +28,10 @@ StageSwap compares the live secondary screen with a saved image of JW Library's 
 
 The virtual-camera output is fixed at **1280×720, 30 fps**. A reversible fade makes each source change less abrupt.
 
+![StageSwap dashboard showing the webcam, secondary screen, saved reference, and Zoom output](assets/dashboard-auto-camera.png)
+
+The dashboard makes this signal path visible: in the example above, the idle reference matches, so the **Zoom output** preview shows the webcam while the **Secondary screen** preview remains available for the next detected change.
+
 ## Output modes
 
 | Mode | Behavior |

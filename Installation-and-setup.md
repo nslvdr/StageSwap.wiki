@@ -39,6 +39,12 @@ Use **Settings → Webcam** and **Settings → Screen** to change these choices 
 
 If the secondary screen uses HDR or 10-bit color, disable HDR in Windows Display settings before capturing a reference or using automatic matching. StageSwap detects this condition but does not tone-map it.
 
+The two selection pages show the preview beside the saved device choice:
+
+![StageSwap Webcam settings while choosing the camera](assets/settings-webcam.png)
+
+![StageSwap Secondary screen settings while choosing the display](assets/settings-screen.png)
+
 ## Capture the reference image
 
 1. Open the JW Library presentation on the selected secondary screen.
@@ -60,6 +66,10 @@ The [visual guide](Visual-guide) includes more screenshots of the dashboard and 
 3. Return to StageSwap and select **Start automatic switching**.
 
 When the idle reference is detected, Zoom shows the webcam. When the screen changes enough to indicate media, Zoom shows the secondary screen.
+
+![StageSwap dashboard after setup, with the webcam selected for Zoom output](assets/dashboard-auto-camera.png)
+
+The bottom-right **Zoom output** preview is the useful confirmation: it shows the frame that the StageSwap virtual camera is currently publishing.
 
 ## After setup
 

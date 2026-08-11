@@ -9,6 +9,10 @@
 
 If the virtual camera still needs attention, use **Restart all** and check the activity details.
 
+![Diagnostics page with virtual-camera and component restart controls](assets/settings-diagnostics.png)
+
+The health list distinguishes the webcam, screen capture, virtual camera, and media detection, so you can restart the failing component instead of restarting everything first.
+
 ## The webcam is unavailable or shows no image
 
 - Confirm that the correct webcam is selected in **Settings → Webcam**.
@@ -42,6 +46,10 @@ Auto mode intentionally waits for several matching or non-matching checks. A cur
 The off screen is expected when automation is stopped or when the virtual-camera publisher is not receiving a live frame. Select **Start automatic switching**, then check the webcam, screen, and virtual-camera statuses in the dashboard.
 
 If a component remains unhealthy, use the individual restart action first, then **Restart all** if needed.
+
+![Dashboard showing the live Zoom output preview and source previews](assets/dashboard-auto-camera.png)
+
+The bottom-right preview is the frame currently published to Zoom. Compare it with the webcam and secondary-screen previews to see which source is active.
 
 ## The saved display is missing after reconnecting hardware
 

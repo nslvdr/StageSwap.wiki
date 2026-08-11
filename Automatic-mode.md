@@ -24,6 +24,10 @@ This debounce prevents a cursor movement, animation, or one unusual frame from c
 
 The **Required similarity** setting controls how closely the live screen must resemble the reference. Start with the default value and adjust it only after checking that the reference was captured from the correct idle view.
 
+![Reference image settings showing the comparison frame and Required similarity](assets/settings-matching.png)
+
+This is the control that tunes the visual comparison. The reference preview should show the same stable idle view that appears on the selected secondary screen when no media is playing.
+
 ## What each mode shows
 
 - **Auto** shows the webcam while the selected display matches the reference and the secondary screen when media is detected.
@@ -32,7 +36,21 @@ The **Required similarity** setting controls how closely the live screen must re
 
 The dashboard and system-tray menu provide the same output-mode choices.
 
-See the [visual guide](Visual-guide) for a dashboard capture and illustrative camera, screen, and reference frames.
+![Dashboard showing the four previews and Auto sending the webcam to Zoom](assets/dashboard-auto-camera.png)
+
+In this deterministic example, the reference preview matches the secondary-screen preview, so the bottom-right Zoom output is the webcam. When the screen differs enough, that same output area changes to the selected screen.
+
+The source frames below are illustrative examples of what Zoom receives in each case:
+
+![Illustrative webcam frame used when the idle reference matches](assets/output-camera-example.png)
+
+*Idle reference matches → the webcam source is sent to Zoom.*
+
+![Illustrative secondary-screen frame used when media is detected](assets/output-screen-example.png)
+
+*Media differs from the reference → the secondary-screen source is sent to Zoom.*
+
+The [visual guide](Visual-guide) collects these examples together with the setup and Diagnostics screens.
 
 ## Safe fallbacks
 

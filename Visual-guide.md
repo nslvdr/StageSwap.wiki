@@ -1,6 +1,6 @@
 # Visual guide
 
-This page shows the main StageSwap screens and the kind of video the virtual camera can publish.
+This page shows the main StageSwap screens and the kind of video the virtual camera can publish. The images are also placed beside the relevant explanations in [Installation and setup](Installation-and-setup), [How automatic mode works](Automatic-mode), [Settings reference](Settings), and [Troubleshooting](Troubleshooting); use this page as a visual index rather than the only place to find them.
 
 The interface captures were made with StageSwap's deterministic UI preview at version 0.2.18. The camera and screen frames are synthetic sample images included with the project; they are illustrative and do not contain real webcam footage, congregation content, or recorded meeting screens.
 
