@@ -1,6 +1,8 @@
-# Updates and uninstall
+# Updates
 
 StageSwap checks for releases, but it does not download or install one without your approval.
+
+![Updates workflow showing channel choice, manual check, review, and user-approved installation](assets/updates-workflow.svg)
 
 ## Choose an update channel
 
@@ -10,21 +12,21 @@ Open **Settings → Updates**.
 - Choose **Beta** only when you want to try newer changes that may not be finished.
 - Enable **Notify when updates are available** if you want a notification for a new version.
 
-![Updates workflow showing channel choice, manual check, review, and user-approved installation](assets/updates-workflow.svg)
+## Check for and install an update
 
-## Install an available update
+1. Select **Check for updates**.
+2. Review the version StageSwap finds.
+3. Select the download and install button.
+4. Allow StageSwap to restart when asked.
 
-1. Open **Settings → Updates**.
-2. Select **Check for updates**.
-3. Review the version that StageSwap finds.
-4. Select the download and install button.
-5. Allow StageSwap to restart when asked.
+Downloads do not start automatically. Your settings and saved reference image are retained.
 
-Your settings and saved reference image are retained. Downloads are not started automatically.
+> [!WARNING]
+> If you download an executable manually, use the [official StageSwap releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest). Current releases are unsigned.
 
-If you downloaded a newer executable from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest), opening it also lets you replace the installed copy.
+Opening a newer official executable also lets you replace the installed copy.
 
-## Remove StageSwap
+## Uninstall StageSwap
 
 Exit StageSwap from the system tray first. Then open PowerShell in the folder containing the downloaded executable and run:
 
@@ -40,4 +42,4 @@ Use `--cleanup` when you want to remove StageSwap's startup and virtual-camera d
 
 To remove retained settings, the reference image, or logs, use the controls in **Settings → Diagnostics** or remove the remaining `%LocalAppData%\StageSwap` data yourself.
 
-See [Privacy](Privacy) for what the retained data contains and [Technical reference](Technical-reference) for update verification details.
+For local data details, see [Privacy](Privacy).
