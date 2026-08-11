@@ -1,5 +1,3 @@
-# Privacy and data
-
 StageSwap is designed to process video locally on the Windows computer.
 
 ## What stays local
