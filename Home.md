@@ -1,37 +1,46 @@
-# StageSwap
+# StageSwap user guide
 
-StageSwap gives Zoom one camera to select. It chooses between your webcam and the secondary screen used for JW Library presentations.
+StageSwap gives Zoom one camera to select—**Stageswap Camera**—and automatically chooses whether it shows your webcam or the secondary screen used for JW Library presentations.
 
-In **Auto**, StageSwap compares the live secondary screen with a saved picture of its normal, idle view:
+![StageSwap keeps webcam and presentation-screen video local, then publishes one selected picture to Zoom](assets/stageswap-flow.svg)
 
-- when the idle view matches, Zoom receives the webcam;
-- when the screen changes enough to indicate media, Zoom receives the secondary screen; and
-- when automatic switching is stopped, Zoom receives the StageSwap off screen.
+*StageSwap processes both video sources locally and publishes only the selected picture through its virtual camera.*
 
-![StageSwap keeps the webcam and presentation screen local, then sends one selected picture to Zoom](assets/stageswap-flow.svg)
+In **Auto** mode:
+
+- the normal JW Library idle view matches the saved reference image → Zoom receives the webcam;
+- the screen changes enough to indicate media → Zoom receives the secondary screen; and
+- automatic switching is stopped → Zoom receives the StageSwap off screen.
 
 > [!IMPORTANT]
 > StageSwap is an independent, unofficial project. It is not affiliated with or endorsed by the publisher of JW Library. The name JW Library is used only to describe compatibility.
 
-## Choose what you need
+## Start here
 
-- **I am new to StageSwap** — follow [Setup](Setup) from the downloaded file to your first successful Zoom output.
-- **I am preparing for a meeting** — use [Meetings](Meetings) for the short pre-meeting check and everyday controls.
-- **I want to understand the app** — see [Dashboard](Dashboard) for the four previews, health indicators, and main controls.
-- **I want to change something** — use [Settings](Settings) to choose devices, capture a reference image, or maintain StageSwap.
-- **Something is wrong** — start with the question that matches what you see in [Troubleshooting](Troubleshooting).
-- **I have a privacy question** — read [Privacy](Privacy).
-- **I need to update or remove StageSwap** — see [Updates](Updates).
+| What do you want to do? | Best starting point |
+| --- | --- |
+| Install StageSwap and use it in Zoom for the first time | [Setup](Setup) |
+| Prepare for or operate a meeting | [Meetings](Meetings) |
+| Understand previews, health, and controls | [Dashboard](Dashboard) |
+| Choose devices or change behavior | [Settings](Settings) |
+| Fix something that is missing, black, or switching incorrectly | [Troubleshooting](Troubleshooting) |
+| Check for updates, clean up, or uninstall | [Updates](Updates) |
+| Understand what is stored or sent | [Privacy](Privacy) |
+| Check exact timing, formats, fallbacks, and limits | [Technical reference](Technical-reference) |
 
 ## What you need
 
-- a 64-bit Windows 11 computer;
-- a webcam;
-- a secondary screen used for JW Library presentations; and
-- Zoom with permission to use a camera.
+- A 64-bit Windows 11 computer
+- A webcam
+- A secondary screen used for JW Library presentations
+- Zoom with permission to use a camera
 
-StageSwap processes video locally. It does not carry audio, read JW Library text, control JW Library, or start Zoom's native screen-sharing mode.
+[Download the latest StageSwap release](https://github.com/NatanSlvdr/StageSwap/releases/latest). Current releases are unsigned, so continue only when the file came from the official releases page.
 
-Download the current build from the [official StageSwap releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest). Releases are currently unsigned, so continue only when the file came from that page.
+## Know the boundary
 
-For exact behavior and deliberate limits, see the [Technical reference](Technical-reference).
+StageSwap watches the selected screen visually. It does not connect to or control JW Library, read its text or media metadata, carry audio, record frames, upload video, or start Zoom's native screen-sharing mode.
+
+Anything visible on the selected secondary screen can appear in Zoom while **Auto** or **Screen** is active. Check **Zoom output** before every meeting.
+
+Ready to begin? Follow [Setup](Setup).

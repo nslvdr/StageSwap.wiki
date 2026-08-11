@@ -1,45 +1,66 @@
-# Updates
+# Update or remove StageSwap
 
-StageSwap checks for releases, but it does not download or install one without your approval.
+StageSwap can check for releases, but it never downloads or installs an update without your approval.
 
-![Updates workflow showing channel choice, manual check, review, and user-approved installation](assets/updates-workflow.svg)
+![Update workflow: choose a channel, check, review, then approve download, installation, and restart](assets/updates-workflow.svg)
+
+*Checking is separate from downloading; installation and restart happen only after you approve them.*
 
 ## Choose an update channel
 
 Open **Settings → Updates**.
 
-- Choose **Stable releases** for the recommended meeting-ready channel.
-- Choose **Beta** only when you want to try newer changes that may not be finished.
-- Enable **Notify when updates are available** if you want a notification for a new version.
+| Channel | Behavior | Recommended for |
+| --- | --- | --- |
+| **Stable releases** | Ignores GitHub prereleases | Normal meeting use |
+| **Beta** | Accepts stable releases and prereleases | Testing newer, potentially unfinished changes |
 
-## Check for and install an update
+Enable **Notify when updates are available** if you want a notification when the selected channel has a newer version.
+
+## Check and install
 
 1. Select **Check for updates**.
 2. Review the version StageSwap finds.
-3. Select the download and install button.
-4. Allow StageSwap to restart when asked.
+3. Select the download, install, and restart action.
+4. Keep StageSwap open while it stages and verifies the candidate.
+5. Allow the replacement to restart StageSwap.
 
-Downloads do not start automatically. Your settings and saved reference image are retained.
+Settings and the saved reference image remain in place. StageSwap accepts the candidate only after checking release metadata, its versioned filename, the SHA-256 sidecar, and any digest supplied by GitHub. The previous executable is retained until the new instance reports ready; startup failure triggers rollback.
 
-> [!WARNING]
-> If you download an executable manually, use the [official StageSwap releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest). Current releases are unsigned.
+If you prefer a manual update, download the newer `StageSwap_win64_vX.Y.Z.exe` from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest) and open it. Current releases are unsigned.
 
-Opening a newer official executable also lets you replace the installed copy.
+## Understand removal choices
 
-## Uninstall StageSwap
+| Action | Removes | Keeps |
+| --- | --- | --- |
+| `--cleanup` | StageSwap startup entry and virtual-camera deployment resources | Managed application, shortcuts, settings, reference image, logs |
+| `--uninstall` | Everything from cleanup, plus the managed application and shortcuts | Settings, reference image, logs |
+| Delete `%LocalAppData%\StageSwap` after uninstall | Remaining StageSwap user data | Nothing in that StageSwap data folder |
 
-Exit StageSwap from the system tray first. Then open PowerShell in the folder containing the downloaded executable and run:
+Exit StageSwap from the system tray before running cleanup or uninstall.
+
+## Uninstall the app
+
+Open PowerShell in the folder containing an official StageSwap executable and run:
 
 ```powershell
 .\StageSwap_win64_vX.Y.Z.exe --uninstall
 ```
 
-This removes the installed application, shortcuts, startup entry, and StageSwap virtual camera. It keeps your settings, reference image, and logs.
+This removes the installed application, shortcuts, Start with Windows entry, and StageSwap virtual camera. It deliberately keeps settings, `reference.png`, and logs for a later reinstall.
 
 ## Remove deployment resources only
 
-Use `--cleanup` when you want to remove StageSwap's startup and virtual-camera deployment resources while keeping the managed application and user data.
+To remove startup and virtual-camera deployment while retaining the managed application and user data, run:
 
-To remove retained settings, the reference image, or logs, use the controls in **Settings → Diagnostics** or remove the remaining `%LocalAppData%\StageSwap` data yourself.
+```powershell
+.\StageSwap_win64_vX.Y.Z.exe --cleanup
+```
 
-For local data details, see [Privacy](Privacy).
+Both commands operate only on StageSwap-owned resources and do not remove Automatic Screen Camera data.
+
+## Remove retained user data
+
+Use the available controls in **Settings → Diagnostics** to clear logs or other exposed data before uninstalling. After uninstall, remove `%LocalAppData%\StageSwap` yourself only if you no longer need its settings, reference image, update state, or logs.
+
+Next: see [Privacy](Privacy) for the full local-data inventory or [Troubleshooting](Troubleshooting) if an update fails.

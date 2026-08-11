@@ -1,54 +1,65 @@
-# Meetings
+# Run a meeting
 
-Use this page for the short routine before a meeting and the controls you may use while it is running.
+Use this page as the repeatable pre-meeting and operating checklist. Complete [Setup](Setup) first.
 
 ## Before the meeting
 
-1. Start StageSwap and confirm that the **Webcam** and **Secondary screen** previews are live.
-2. Open JW Library on the selected secondary screen.
-3. Select **Stageswap Camera** in Zoom.
-4. Choose **Auto** under **Output mode**.
-5. Select **Start automatic switching**.
-6. Look at **Zoom output** and confirm that it shows the expected picture.
+1. Start StageSwap.
+2. Confirm that **Webcam** and **Secondary screen** are live and show the intended sources.
+3. Open the JW Library presentation on the selected secondary screen and return it to the normal no-media view.
+4. In Zoom, select **Stageswap Camera**.
+5. In StageSwap, choose **Auto** and select **Start automatic switching**.
+6. Confirm that **Zoom output** shows the webcam.
+7. Briefly start presentation media and confirm that **Zoom output** changes to the secondary screen, then returns to the webcam after the idle view returns.
 
-If the output is not right, keep the meeting controls stopped and follow [Troubleshooting](Troubleshooting).
+If any check fails, keep automatic switching stopped and follow [Troubleshooting](Troubleshooting).
 
 ## Choose what Zoom receives
 
-| Output mode | What Zoom receives |
-| --- | --- |
-| **Auto** | The webcam when the screen matches the saved idle reference; the secondary screen when the view changes enough to indicate media. |
-| **Camera** | The selected webcam all the time. The reference image is ignored. |
-| **Screen** | The selected secondary screen all the time. The reference image is ignored. |
+| Output mode | What Zoom receives | Best use |
+| --- | --- | --- |
+| **Auto** | Webcam while the secondary screen matches the reference; secondary screen when the view changes enough to indicate media | Normal meetings |
+| **Camera** | Selected webcam continuously; reference image is ignored | Testing or temporarily forcing the webcam |
+| **Screen** | Selected secondary screen continuously; reference image is ignored | Testing or temporarily forcing the presentation screen |
 
-Use **Auto** for normal meetings. **Camera** and **Screen** are useful for testing or for temporarily forcing one source.
+Changing output mode does not start stopped automation. Select **Start automatic switching** when you are ready to publish live output.
 
-StageSwap waits for several consistent readings before changing sources. A cursor movement or one unusual frame should not normally switch the output immediately.
+StageSwap deliberately waits for consistent readings before changing sources. With default settings, three different readings select the screen and five matching readings return to the webcam, with a reversible blend between them.
 
 > [!WARNING]
-> Anything visible on the selected secondary screen can appear in Zoom while **Auto** or **Screen** is active. Check the display before starting the meeting.
+> Anything visible on the selected secondary screen can appear in Zoom while **Auto** or **Screen** is active. Close private windows and check **Zoom output** before the meeting.
 
 ## During the meeting
 
-Leave the JW Library presentation on the selected secondary screen and operate JW Library normally. StageSwap does not control JW Library.
+Operate JW Library normally on the selected secondary screen. StageSwap does not click, navigate, or read JW Library.
 
-These are illustrative examples, not recorded meeting footage:
-
-![Illustrative webcam output when the idle reference matches](assets/output-camera-example.png)
+![Illustrative webcam output while the idle reference matches](assets/output-camera-example.png)
 
 *Idle view matches: Zoom receives the webcam.*
 
-![Illustrative secondary-screen output when media is detected](assets/output-screen-example.png)
+![Illustrative secondary-screen output while media is detected](assets/output-screen-example.png)
 
-*Media is detected: Zoom receives the secondary screen.*
+*The presentation view changes: Zoom receives the secondary screen.*
+
+Trust **Zoom output** when checking what the virtual camera is publishing. Zoom can still apply its own camera settings, so use Zoom's preview as a final confirmation.
+
+If the wrong source persists, use **Camera** or **Screen** as a temporary manual fallback, then diagnose the reference or source after the meeting.
 
 ## Use the system tray
 
-When **Keep running in system tray** is enabled, closing the dashboard hides it while StageSwap continues running. The tray menu can open the dashboard, start or stop automatic switching, choose **Camera** or **Screen**, rescan displays, and restart video components.
+When **Keep running in system tray** is enabled, closing the dashboard hides it without stopping StageSwap. The tray menu can:
 
-## Stop or exit StageSwap
+- open the dashboard;
+- start or stop automatic switching;
+- force **Camera** or **Screen** output;
+- open the reference-capture review flow;
+- rescan displays; and
+- restart screen capture, the virtual camera, or all components.
 
-- **Stop automatic switching** keeps the virtual camera available but publishes the StageSwap off screen.
-- Fully exiting StageSwap stops live capture. The installed camera remains available and shows the off screen until StageSwap starts again.
+## Stop safely
 
-For the meaning of each dashboard preview and status indicator, see [Dashboard](Dashboard). For settings that affect future meetings, see [Settings](Settings).
+- **Stop automatic switching** keeps the virtual camera available but replaces live output with the StageSwap off screen.
+- Closing the dashboard may only hide it in the system tray.
+- **Exit StageSwap** stops live capture. The installed virtual camera remains registered and generates the off screen while the app publisher is absent.
+
+Next: learn the [Dashboard](Dashboard), adjust [Settings](Settings), or keep [Troubleshooting](Troubleshooting) available during the meeting.

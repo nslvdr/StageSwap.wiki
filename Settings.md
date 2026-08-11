@@ -1,63 +1,85 @@
-# Settings
+# Settings reference
 
-Settings save automatically. Most people only need **Webcam**, **Secondary screen**, and **Reference image** during setup. **General**, **Updates**, and **Diagnostics** are mainly for maintenance.
+Settings save automatically. Most people configure **Webcam**, **Secondary screen**, and **Reference image** once, then return only when hardware or the JW Library idle view changes.
 
-## During setup
+## General
 
-### Webcam
+Use General to:
 
-Use **Webcam** to choose the physical camera Zoom should receive when the presentation screen is idle.
+- reopen the five-step guided setup;
+- change the interface language;
+- start or stop automatic switching when StageSwap launches;
+- enable Start with Windows for the managed installation;
+- keep the app running when the dashboard closes to the system tray; and
+- control status and update notifications.
 
-![Webcam Settings showing the selected camera and its preview](assets/settings-webcam.png)
+The Start with Windows control is unavailable in run-once mode. Run-once mode does not remove or rewrite an existing managed startup entry.
 
-- Select the intended camera from the list.
-- Use the refresh button if the camera was connected after StageSwap started.
-- Enable **Crop webcam to 16:9** only when a non-wide camera needs to fill the video frame.
+## Webcam
 
-### Secondary screen
+Choose the physical camera Zoom should receive while the presentation screen is idle.
 
-Use **Secondary screen** to choose the display used for JW Library presentations.
+![Webcam settings with the selected physical camera and live preview](assets/settings-webcam.png)
 
-![Secondary screen Settings showing the selected display and its preview](assets/settings-screen.png)
+*Use the preview to confirm both device identity and framing before a meeting.*
 
-- Choose the display whose preview shows JW Library.
-- **Include mouse cursor** affects new reference captures; it does not change an existing reference.
-- **Find the JW Library screen automatically** lets StageSwap look for the display that matches the saved reference.
-- **Automatically fix screen capture problems** retries the selected display when its capture becomes black or unavailable.
+- Select the intended webcam from the list.
+- Refresh the list if the camera was connected after StageSwap started.
+- Enable **Crop webcam to 16:9** when a non-wide native image should fill the video frame. Native 16:9 and unknown-aspect signals remain unchanged.
 
-### Reference image
+StageSwap remembers one device and does not silently replace it. Eligible driver, invalidation, or stale-frame failures retry the saved webcam up to three times; privacy denial, contention, incompatible formats, and exhausted retries require user action.
 
-Use **Reference image** to tell **Auto** what the normal JW Library view looks like.
+## Secondary screen
 
-![Reference image Settings showing the saved idle view and matching controls](assets/settings-matching.png)
+Choose the display used for JW Library presentations.
 
-- Select **Capture reference image** while the idle view is visible, then review and confirm it.
-- Use **Import image…** if you already have a suitable image.
-- Leave **Required similarity** at its default until you have checked the reference and the selected display.
+![Secondary-screen settings with the selected display and live preview](assets/settings-screen.png)
 
-StageSwap compares the picture visually. It does not read JW Library titles or text.
+*The selected preview must show the display whose changes should control Auto mode.*
 
-## Maintenance
+- **Include mouse cursor** affects new screen captures and reference images; changing it does not rewrite the existing reference.
+- **Find the JW Library screen automatically** searches for the display that matches the saved reference at startup, when Settings opens, after the reference changes, and every 30 seconds.
+- **Automatically fix screen capture problems** checks only the selected display every 30 seconds and restarts capture after two consecutive black or missing results.
+- **Rescan screens** performs an explicit reference search, even when automatic scanning is disabled.
 
-### General
+Discovery and recovery are separate. Recovery retries the stored display; it does not pick a replacement after docking, sleep, or a hardware change. HDR and greater-than-8-bit displays are detected but not tone-mapped. Disable HDR before capturing a reference or using automatic matching.
 
-Use **General** to reopen the guided setup, change the interface language, choose how StageSwap starts, control system-tray behavior, and enable status notifications.
+## Reference image
 
-### Updates
+Tell **Auto** what the screen JW Library shows when no media is playing.
 
-Use **Updates** to choose **Stable releases** or **Beta**, check for a newer version, and approve an installation. See [Updates](Updates) for the complete process.
+![Reference-image settings with the saved idle view and matching controls](assets/settings-matching.png)
 
-### Diagnostics
+*Compare the saved image with today's idle view before changing the similarity threshold.*
 
-Use **Diagnostics** when a preview is missing, Zoom no longer lists StageSwap, or you need to collect a report.
+- **Capture reference image** opens a live candidate for review and confirmation.
+- **Import image…** loads an existing suitable image.
+- **Required similarity** controls how closely the current screen must resemble the saved image to count as no media.
+- **Reset 98%** restores the default threshold.
 
-![Diagnostics Settings showing component health and restart tools](assets/settings-diagnostics.png)
+Leave 98% unchanged until you have confirmed the selected display and captured a clean, current reference. If Auto switches incorrectly, replace a stale reference before adjusting the threshold in small steps.
 
-- Read **Component health** first.
-- Restart the unhealthy component when possible; use **Restart all** only when several parts need attention.
+## Updates
+
+Choose **Stable releases** for the recommended meeting-ready channel. Choose **Beta** only when you accept unfinished changes. StageSwap checks for availability at startup and on demand, but download, verified installation, and restart always require user action.
+
+See [Updates](Updates) for the complete workflow and removal commands.
+
+## Diagnostics
+
+Use Diagnostics when a source is missing, Zoom no longer lists StageSwap, or you need evidence for a bug report.
+
+![Diagnostics settings with component health, restart actions, and logging controls](assets/settings-diagnostics.png)
+
+*Restart the unhealthy component first; reserve Restart all for broader failures.*
+
+- Read the component status and failure guidance before restarting anything.
+- Restart the webcam, screen capture, or virtual camera individually.
 - Use **Rescan displays** when the saved reference belongs to another connected display.
-- Open Windows camera privacy settings if access to the webcam is denied.
-- Turn on **Verbose diagnostic logging** only while reproducing a problem.
-- Use **Export…** to prepare logs for a report, and review them for local details before sharing.
+- Open Windows camera privacy settings when webcam access is denied.
+- Enable **Verbose diagnostic logging** only while reproducing a problem; it applies to new activity immediately.
+- Use **Export…** to prepare logs, then review them for device names, paths, or other local details before sharing.
 
-For symptom-based help, see [Troubleshooting](Troubleshooting).
+Logs are local JSONL files retained for 14 days by default. Frames are not written to the logs.
+
+Next: return to the [meeting checklist](Meetings) or use symptom-based [Troubleshooting](Troubleshooting).

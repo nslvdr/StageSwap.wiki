@@ -1,30 +1,45 @@
-# Dashboard
+# Understand the dashboard
 
-The dashboard shows the sources StageSwap can use, the reference it is comparing, and the picture currently being published to Zoom.
+The dashboard answers three questions: Are both sources ready? What does StageSwap think is happening? What is Zoom receiving?
 
-![StageSwap dashboard showing the webcam, secondary screen, reference image, Zoom output, health, and controls](assets/dashboard-auto-camera.png)
+![StageSwap dashboard with webcam, secondary-screen, reference-image, Zoom-output, health, and control areas](assets/dashboard-auto-camera.png)
 
-## The four previews
+*The active source is highlighted, while Zoom output shows the frame currently published to the virtual camera.*
 
-- **Webcam** — the selected physical camera.
-- **Secondary screen** — the display StageSwap is watching for changes.
-- **Reference image** — the saved idle view used by **Auto** mode.
-- **Zoom output** — the frame currently being published to the StageSwap camera. This is the preview to trust when checking what Zoom should receive.
+## Four previews
 
-The active source is marked around the relevant preview. A missing preview means that source is not currently ready.
+| Preview | What it means | What to check |
+| --- | --- | --- |
+| **Webcam** | The selected physical camera after crop and normalization | Correct device, live picture, useful framing |
+| **Secondary screen** | The display StageSwap watches | Correct display, JW Library visible, no private content |
+| **Reference image** | The saved no-media view used by **Auto** | Same layout as the current JW Library idle view |
+| **Zoom output** | The frame being published to **Stageswap Camera** | The picture you expect Zoom to receive |
 
-## Components health
+A missing preview means that source is not ready. The active-source treatment shows which live input is currently feeding the output, including during a transition.
 
-The health area shows whether the **Webcam**, **Secondary screen**, **Zoom output**, and **Media detection** are ready. If one is unhealthy, start with the matching source preview before restarting everything.
+## Status and health
+
+The status area reports the current output decision, such as no media or media detected. Component health covers the webcam, secondary screen, Zoom output publisher, and media detection.
+
+When one component needs attention:
+
+1. Check its matching preview.
+2. Open **Settings → Diagnostics** for the failure detail.
+3. Restart only that component first.
+4. Use **Restart all** only when several components are unhealthy or a focused restart does not help.
+
+The FPS values belong to the always-running pipelines, not to dashboard animation. They remain meaningful after the dashboard has been hidden in the system tray.
 
 ## Main controls
 
-- **Start automatic switching** or **Stop automatic switching** starts or stops publishing the live result.
-- **Output mode** chooses **Auto**, **Camera**, or **Screen**.
-- **Capture reference image** opens the review flow for a new idle reference.
-- **Rescan screens** looks for the display that matches the saved reference.
-- **Settings** opens device, matching, update, and diagnostic controls.
+- **Start automatic switching / Stop automatic switching** — starts or stops live publishing. Stopped output is the StageSwap off screen.
+- **Output mode: Auto / Camera / Screen** — chooses automatic detection or forces one source.
+- **Capture reference image** — opens capture, review, and confirmation; it does not replace the saved image without confirmation.
+- **Rescan screens** — searches connected displays for the saved reference and requires the same winning display twice.
+- **Settings** — opens General, Webcam, Secondary screen, Reference image, Updates, and Diagnostics.
 
-The dashboard is not the only place to check the output. When the window is hidden in the system tray, StageSwap continues publishing at its normal rate.
+## What the dashboard does not control
 
-For the routine before a meeting, see [Meetings](Meetings). For a missing preview or unhealthy component, see [Troubleshooting](Troubleshooting).
+Hiding the window does not pause output, detection, capture, or FPS measurement. StageSwap can continue in the system tray. Closing or hiding the dashboard is therefore different from **Stop automatic switching** and **Exit StageSwap**.
+
+Next: follow the [meeting checklist](Meetings), review all [Settings](Settings), or fix an unhealthy component with [Troubleshooting](Troubleshooting).

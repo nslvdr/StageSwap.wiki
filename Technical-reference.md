@@ -1,64 +1,116 @@
 # Technical reference
 
-This page records exact behavior and deliberate limits for support users. It is not required for normal setup or meeting use.
+This page records exact user-visible behavior and deliberate limits for support and advanced troubleshooting. Normal setup does not require it.
 
-## Output
+## Video contract
 
-- Internal and published frames are CPU BGRA at **1280×720, 30 fps**.
+- Internal and published frames are immutable CPU BGRA at **1280×720 and 30 fps**.
 - Composition uses aspect-fit scaling with black letterboxing.
-- Webcam input can use a centered 16:9 crop for non-wide cameras. Native 16:9 and unknown-aspect signals remain unchanged.
-- The virtual camera prefers RGB32 1280×720 at 30 fps. NV12 720p remains available for Windows Camera and Zoom compatibility; 1080p is excluded.
-- When automation is stopped, or when no current frame is available, the canonical black StageSwap off frame with the centered icon is published.
+- An optional centered 16:9 webcam crop uses the native aspect ratio. Native 16:9 and unknown-aspect signals remain unchanged.
+- The virtual camera prefers RGB32 1280×720 at 30 fps.
+- NV12 720p remains available for Windows Camera and Zoom compatibility and uses limited-range BT.601 metadata.
+- 1080p is intentionally excluded.
+- Stopped automation and an absent or stale app publisher produce the canonical black StageSwap off frame with a centered icon.
 
-## Automatic matching
+## Automatic matching and output
 
 The selected screen is compared with the saved reference every 250 ms.
 
 | Behavior | Default |
 | --- | --- |
-| Matches needed to select the webcam | 5 consecutive matches |
-| Differences needed to select the screen | 3 consecutive differences |
-| Required similarity | 98% |
+| Similarity required for a match | 98% |
+| Consecutive matches to select webcam | 5 |
+| Consecutive mismatches to select screen | 3 |
 | Source transition | Reversible 500 ms blend |
 
-With the default settings, a changed display is recognized after about 0.75 seconds and a returned reference is confirmed after about 1.25 seconds. A new result resets the opposite counter.
+At the default interval, a changed display requires about 0.75 seconds of consistent mismatch and a returned reference requires about 1.25 seconds of consistent matching. A reading in the opposite direction resets the active debounce counter.
 
 Fallback behavior is:
 
 - missing or invalid reference → webcam;
 - unavailable secondary screen → webcam;
-- unavailable webcam → placeholder/off screen; and
-- stopped automation → canonical off screen.
+- unavailable webcam → configured missing-source placeholder;
+- stopped automatic switching → canonical off screen.
 
-## Display discovery and recovery
+Forced **Camera** and **Screen** modes ignore the reference decision but still use the configured missing-source behavior.
 
-Reference discovery runs at startup, when Settings opens, after a reference change, and every 30 seconds by default. The same winning display must be confirmed twice before selection changes. The saved display is restored by friendly label, with a secondary-display fallback.
+## Display selection and discovery
 
-Black-or-unavailable recovery is separate. When enabled, it samples only the selected display every 30 seconds. Two consecutive near-black or missing-frame checks restart screen capture. Recovery retries the stored display and does not enumerate or select a replacement monitor.
+StageSwap remembers the selected display by friendly label. Startup restores the first exact label match, otherwise the first non-primary display, or the sole primary display when no secondary exists.
 
-StageSwap does not provide general hot-plug management, monitor reselection, sleep/resume recovery, or docking recovery.
+Reference discovery runs:
 
-## Webcam behavior
+- at startup;
+- when Settings opens;
+- after the reference image changes;
+- every 30 seconds by default; and
+- when the user explicitly rescans.
 
-Webcam capture prefers progressive RGB32 1280×720 at 30 fps and safely falls back through compatible RGB32, NV12, YUY2, and MJPEG modes. Input is normalized into the fixed BGRA contract.
+The highest score above the threshold must win twice before selection changes. Discovery runs without pausing output. Disabling automatic discovery cancels unfinished automatic results; explicit rescan remains available and still performs confirmation.
 
-The saved webcam identity is retained. Device invalidation, driver failure, and stale capture retry that same webcam up to three times. StageSwap does not silently select another camera.
+## Selected-screen recovery
 
-HDR and greater-than-8-bit displays are detected but not tone-mapped. Reference capture and automatic matching remain unavailable until the selected display is SDR.
+Black-or-unavailable recovery is independent of reference discovery. When enabled, it samples only the selected capture every 30 seconds.
 
-## Timing and local data
+A thumbnail is near-black when at least 99% of pixels have luma at or below 16. A missing sample means the selected capture has no session-valid frame; an unchanged but visible frame is not missing. Two consecutive failed checks in any combination restart capture. A valid non-black check, monitor change, setting change, or restart resets the confirmation.
 
-- Output pacing is deadline-based at 30 fps and does not accumulate catch-up frames.
-- The runtime uses bounded synchronous channels and retains only the latest published frame.
-- Dashboard previews use latest-only conversion workers; the dashboard does not own the output clock.
-- Configuration schema is **1**.
-- Settings, the reference image, and JSONL diagnostic logs are stored under `%LocalAppData%\StageSwap`.
-- Logs are retained for 14 days by default.
+If the selected display remains absent, scheduled checks continue retrying its stored identity. Recovery does not enumerate, rescan, or select another monitor.
 
-## Updates
+HDR and greater-than-8-bit displays are detect-and-warn only. StageSwap does not tone-map them, and reference capture and automatic matching remain unavailable until HDR is disabled.
 
-The Updates page checks the public GitHub Releases API once at startup and on explicit requests. Stable ignores prereleases; Beta accepts stable and prerelease tracks. Downloads, installation, and restart require user action. Release metadata, versioned filenames, SHA-256 sidecars, and any supplied GitHub digest are verified before installation.
+## Webcam input and recovery
+
+Media Foundation prefers progressive RGB32 1280×720 at 30 fps, then safely falls back through compatible RGB32, NV12, YUY2, and MJPEG modes. Input is copied row-aware and normalized into the fixed BGRA contract.
+
+Configuration retains one Media Foundation device identity. Device invalidation, eligible driver failure, and stale capture retry that same webcam after 500 ms, 1 second, and 2 seconds. A retry succeeds only after a fresh frame arrives.
+
+Privacy denial, contention, unsupported formats, incompatible media-type changes, and exhausted retries require explicit user action. StageSwap never silently substitutes another webcam.
+
+## Runtime and responsiveness
+
+- Output uses monotonic deadline pacing at 30 fps without catch-up bursts.
+- Runtime communication uses bounded synchronous channels; settings and output-mode updates coalesce, while actions stay ordered.
+- Named-pipe publishing retains the latest frame rather than building a queue for a slow consumer.
+- Dashboard previews use latest-only conversion workers and display-sized textures.
+- The output clock and FPS measurements continue independently while the dashboard is hidden.
+
+## Local data and logs
+
+- Configuration schema: **1**
+- User data root: `%LocalAppData%\StageSwap`
+- Reference image: local PNG
+- Diagnostic logs: local JSONL, retained for 14 days by default
+- Frames: never recorded or uploaded by StageSwap
+
+Verbose logging adds recurring activity and periodic health checks only after the setting changes. It does not rewrite existing logs.
+
+## Updates and deployment
+
+The Updates page checks the public GitHub Releases API once at startup and on explicit requests. Stable ignores prereleases; Beta accepts stable and prerelease tracks. Download, installation, and restart always require user action.
+
+Candidates must agree with release metadata, the versioned x64 filename, the SHA-256 sidecar, and any supplied GitHub digest. Replacement retains the previous executable until the new instance reports ready and rolls back startup failure.
+
+The downloaded executable can run once or install per user. Elevation is requested only when the machine-wide virtual-camera payload registration needs changing; the tray app runs unelevated. Cleanup and uninstall preserve user data and operate only on StageSwap-owned deployment resources.
+
+## Deliberate limits
+
+StageSwap has no:
+
+- audio path or Zoom screen-sharing control;
+- 1080p or dynamic output-format management;
+- HDR tone mapping;
+- continuous webcam discovery or automatic replacement webcam;
+- general display hot-plug discovery or automatic replacement monitor;
+- persisted physical-monitor identity;
+- docking or sleep/resume recovery;
+- D3D device recreation;
+- automatic camera-contention resolution;
+- OBS integration or kernel driver.
+
+Webcam and screen recovery retry only the stored device identities. Other failures retain explicit restart or selection paths.
 
 ## Project status
 
-At the moment, pull requests are not accepted.
+Pull requests are not currently accepted. Submit reproducible problems through the [StageSwap issue tracker](https://github.com/NatanSlvdr/StageSwap/issues) after following the [diagnostic-report checklist](Troubleshooting#collect-a-useful-diagnostic-report).
+
+Next: return to [Home](Home), [Settings](Settings), or [Troubleshooting](Troubleshooting).

@@ -1,64 +1,88 @@
-# Setup
+# Set up StageSwap
 
-Follow this page once, from the downloaded file to a successful test in Zoom.
+Follow this guide once, from the downloaded executable to a successful camera test in Zoom. Allow about five minutes when the webcam, secondary screen, and JW Library presentation are ready.
 
 ## Before you begin
 
-Have these ready:
+You need:
 
 - a 64-bit Windows 11 computer;
-- the webcam you want to show when no media is playing;
+- the webcam Zoom should show when no media is playing;
 - the secondary screen used for JW Library presentations; and
-- Zoom with permission to use a camera.
+- Zoom with camera permission.
 
-StageSwap provides video only. It does not send audio.
+Open JW Library and make sure its presentation can appear on the secondary screen. StageSwap provides video only; it does not transmit audio.
 
-## Install or try StageSwap once
+## 1. Download safely
 
-1. Download the latest `StageSwap_win64_vX.Y.Z.exe` from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest).
-2. Open the downloaded file.
-3. Choose **Install StageSwap** for the normal per-user installation. Choose **Run once** if you want to try the downloaded copy without installing it.
-4. Approve the administrator prompt if Windows asks. This is used to add or update the StageSwap camera; normal launches do not require administrator access.
+1. Open the [official StageSwap releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest).
+2. Download `StageSwap_win64_vX.Y.Z.exe` from the latest release.
+3. Do not use a copy from an email attachment, file-sharing site, or unofficial mirror.
 
 > [!WARNING]
-> Current releases are unsigned. Continue only when the executable came from the official StageSwap releases page.
+> Current releases are unsigned. Windows may show an unfamiliar-app warning. Continue only after confirming that the executable came from the official releases page.
 
-## Complete the guided setup
+## 2. Install or run once
 
-On a fresh installation, StageSwap opens the guided setup. You can select **Set up later** and reopen it from **Settings → General → Open guided setup**.
+Open the downloaded executable and choose:
 
-The five steps are:
+| Choice | Use it when… | What changes |
+| --- | --- | --- |
+| **Install StageSwap** | You plan to use StageSwap for meetings. This is recommended. | Copies the managed app for your user and creates its shortcuts. It also supports Start with Windows and managed updates. |
+| **Run once** | You only want a temporary trial. | Runs the downloaded copy without installing the managed app. Start with Windows is unavailable. |
 
-1. **JW Library to Zoom** — see the simple signal path.
-2. **Choose your webcam** — select the physical camera Zoom should see when the presentation screen is idle.
-3. **Choose the secondary screen** — select the display on which JW Library presents media.
-4. **Capture the reference image** — show the normal idle view and capture it for review.
-5. **Ready for the meeting** — confirm the choices and prepare Zoom.
+Windows may request administrator approval when the StageSwap virtual camera must be installed or updated. StageSwap uses elevation for that registration step; the normal tray application runs without administrator access.
 
-## Capture the reference image carefully
+## 3. Complete guided setup
 
-The reference image is the picture StageSwap expects when no media is playing. It is the starting point for **Auto** mode.
+The five-step guide opens on first use. If you choose **Set up later**, reopen it from **Settings → General → Open guided setup**.
 
-1. Open the JW Library presentation on the selected secondary screen.
-2. Return it to its normal, idle view with no media playing.
-3. Check that the live **Secondary screen** preview shows the expected view.
-4. Select **Capture reference image**.
-5. Review the candidate and confirm it only when it looks right.
+1. **JW Library to Zoom** — review what StageSwap sends to Zoom.
+2. **Choose your webcam** — select the physical camera used while the presentation screen is idle.
+3. **Choose the secondary screen** — select the display where JW Library presents media.
+4. **Capture the reference image** — save the normal no-media view after reviewing the candidate.
+5. **Ready for the meeting** — confirm the choices and start automatic switching.
 
-![StageSwap reference capture shows the live secondary screen beside the candidate reference image](assets/setup-reference-review.png)
+If a preview is missing, stop here and use the matching section in [Troubleshooting](Troubleshooting) before saving a reference image.
 
-The saved image should be stable and should come from the selected display. If you captured the wrong display or the wrong JW Library view, capture it again. You can also use **Import image…** from **Settings → Reference image**.
+## 4. Capture a reliable reference image
 
-## Finish in Zoom
+The reference image tells **Auto** what the screen looks like when no media is playing.
 
-1. Open Zoom's camera settings or meeting controls.
-2. Select **Stageswap Camera** as the camera.
-3. Return to StageSwap and select **Start automatic switching**.
-4. Check the **Zoom output** preview.
+1. Put the JW Library presentation on the selected secondary screen.
+2. Return JW Library to its normal, stable view with no media playing.
+3. Move temporary windows, notifications, menus, and pointer overlays away.
+4. Confirm that the live **Secondary screen** preview shows the intended display.
+5. Select **Capture reference image**.
+6. Compare the candidate with the live preview and confirm it only when it is correct.
 
-Setup is complete when the output preview shows the webcam with the idle reference visible, and the secondary screen when the presentation view changes because media is playing.
+![Reference capture with the live secondary screen beside the candidate reference image](assets/setup-reference-review.png)
+
+*Review the candidate before saving it; a wrong display or temporary overlay makes automatic switching unreliable.*
+
+A good reference is stable, comes from the selected display, and represents the view JW Library returns to after media ends. If the layout later changes, capture a new reference. **Settings → Reference image → Import image…** can use an existing suitable image.
+
+## 5. Select StageSwap in Zoom
+
+1. Open Zoom camera settings or the meeting camera menu.
+2. Select **Stageswap Camera**.
+3. Return to StageSwap and choose **Auto** under **Output mode**.
+4. Select **Start automatic switching**.
+5. Watch **Zoom output**, then start and stop a piece of media in JW Library.
+
+## Setup success checklist
+
+Setup is complete when all of these are true:
+
+- **Webcam** shows the intended physical camera.
+- **Secondary screen** shows the JW Library presentation display.
+- **Reference image** shows the stable no-media view.
+- **Zoom output** shows the webcam while the live screen matches the reference.
+- **Zoom output** changes to the secondary screen after media appears.
+- **Zoom output** returns to the webcam after the idle view is stable again.
+- Zoom has **Stageswap Camera** selected.
 
 > [!WARNING]
 > Anything visible on the selected secondary screen can appear in Zoom while **Auto** or **Screen** is active. Check the display before starting a meeting.
 
-For the short repeatable routine before a meeting, see [Meetings](Meetings). For a problem during setup, see [Troubleshooting](Troubleshooting).
+Next: use the repeatable [meeting checklist](Meetings). If a check fails, go to [Troubleshooting](Troubleshooting).
