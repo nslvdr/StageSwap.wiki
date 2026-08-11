@@ -32,6 +32,8 @@ The **Required similarity** setting controls how closely the live screen must re
 
 The dashboard and system-tray menu provide the same output-mode choices.
 
+See the [visual guide](Visual-guide) for a dashboard capture and illustrative camera, screen, and reference frames.
+
 ## Safe fallbacks
 
 - No valid reference image: Auto stays on the webcam.

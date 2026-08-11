@@ -49,6 +49,10 @@ If the secondary screen uses HDR or 10-bit color, disable HDR in Windows Display
 
 The image is saved only after confirmation. You can also import an image from **Settings → Matching**. The reference is a visual comparison target; StageSwap does not use OCR or read JW Library content.
 
+![Guided setup reference-capture step](assets/setup-reference-review.png)
+
+The [visual guide](Visual-guide) includes more screenshots of the dashboard and Settings pages.
+
 ## Select StageSwap in Zoom
 
 1. Open Zoom's camera settings or meeting controls.

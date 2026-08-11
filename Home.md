@@ -12,6 +12,7 @@ StageSwap watches the selected screen visually. It does not integrate with or co
 - [Installation and setup](Installation-and-setup) — install StageSwap, capture the reference image, and select it in Zoom.
 - [How automatic mode works](Automatic-mode) — understand matching, debounce, transitions, and fallbacks.
 - [Settings reference](Settings) — learn what each Settings page controls.
+- [Visual guide](Visual-guide) — see the dashboard, setup, Settings pages, and illustrative output frames.
 - [Troubleshooting](Troubleshooting) — resolve camera, display, matching, and virtual-camera issues.
 - [Privacy and data](Privacy-and-data) — see what stays on the computer and where it is stored.
 - [Development guide](Development) — build, test, preview, and package StageSwap.
