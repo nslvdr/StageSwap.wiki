@@ -1,53 +1,47 @@
 # StageSwap
 
-StageSwap is a free, local-only Windows 11 virtual camera that automatically switches Zoom between a webcam and the secondary screen used for JW Library presentations.
+StageSwap gives Zoom one camera to select. While you run a meeting, it can show either your webcam or the secondary screen used for JW Library presentations.
 
-StageSwap watches the selected screen visually. It does not integrate with or control JW Library, read titles or text, transmit audio, or start Zoom's native screen-sharing mode.
+You set it up once, select **StageSwap** in Zoom, and start automatic switching. StageSwap watches the presentation screen and chooses the picture that should be visible in Zoom.
+
+![Simple diagram showing StageSwap choosing between a webcam and a presentation screen for Zoom](assets/stageswap-flow.svg)
 
 > [!IMPORTANT]
 > StageSwap is an independent, unofficial project. It is not affiliated with or endorsed by the publisher of JW Library. The name JW Library is used only to describe compatibility.
 
 ## Start here
 
-- [Installation and setup](Installation-and-setup) — install StageSwap, capture the reference image, and select it in Zoom.
-- [How automatic mode works](Automatic-mode) — understand matching, debounce, transitions, and fallbacks.
-- [Settings reference](Settings) — learn what each Settings page controls.
-- [Visual guide](Visual-guide) — see the dashboard, setup, Settings pages, and illustrative output frames.
-- [Troubleshooting](Troubleshooting) — resolve camera, display, matching, and virtual-camera issues.
-- [Privacy and data](Privacy-and-data) — see what stays on the computer and where it is stored.
-- [Development guide](Development) — build, test, preview, and package StageSwap.
+- [Getting started](Getting-started) — install StageSwap, complete the guided setup, and select it in Zoom.
+- [Using StageSwap](Using-StageSwap) — learn what to check before a meeting and how the three output modes work.
+- [Screens and controls](Screens-and-controls) — identify the previews, status indicators, and main buttons.
+- [Settings explained](Settings-explained) — understand all six Settings pages in everyday language.
+- [Troubleshooting](Troubleshooting) — follow the fix for the symptom you see.
+- [Privacy](Privacy) — see what stays on the computer and what can appear in Zoom.
 
-## The basic idea
+Advanced readers can use the [Technical reference](Technical-reference). Contributors can use the [Developer guide](Developer-guide).
 
-StageSwap compares the live secondary screen with a saved image of JW Library's normal view with no media playing:
+## What Zoom sees
 
-| JW Library screen | Zoom receives |
+| What is happening on the presentation screen | What StageSwap sends to Zoom |
 | --- | --- |
-| Matches the saved idle reference | The webcam |
-| Differs from the reference because media is playing | The secondary screen |
+| The normal view is showing and no media is playing | Your webcam |
+| The view changes because media is playing | The selected secondary screen |
+| Automatic switching is stopped | The StageSwap off screen |
 
-The virtual-camera output is fixed at **1280×720, 30 fps**. A reversible fade makes each source change less abrupt.
+The dashboard shows all four parts of this process:
 
-![StageSwap dashboard showing the webcam, secondary screen, saved reference, and Zoom output](assets/dashboard-auto-camera.png)
+![StageSwap dashboard showing the webcam, secondary screen, reference image, and Zoom output](assets/dashboard-auto-camera.png)
 
-The dashboard makes this signal path visible: in the example above, the idle reference matches, so the **Zoom output** preview shows the webcam while the **Secondary screen** preview remains available for the next detected change.
+In this example, the **Reference image** matches the **Secondary screen**, so the **Zoom output** is the webcam. The output preview is the best place to confirm what Zoom is currently receiving.
 
-## Output modes
+## What you need
 
-| Mode | Behavior |
-| --- | --- |
-| **Auto** | Switches between the webcam and secondary screen using the reference image. |
-| **Camera** | Always shows the selected webcam. |
-| **Screen** | Always shows the selected secondary screen. |
-
-When automatic switching is stopped, the virtual camera remains available and publishes the StageSwap off screen. Closing the dashboard to the system tray does not stop the video pipeline.
-
-## Requirements
-
-- Windows 11, 64-bit
+- A 64-bit Windows 11 computer
 - A webcam
-- A secondary screen for JW Library presentations
-- Zoom
-- A JW Library idle view to use as the reference image
+- A secondary screen used for JW Library presentations
+- Zoom with permission to use a camera
+- A normal, idle JW Library view to save as the reference image
+
+StageSwap processes the video locally. It does not carry audio, read JW Library text, or start Zoom's native screen-sharing mode.
 
 Download the current build from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest).
