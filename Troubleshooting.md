@@ -69,7 +69,7 @@ StageSwap restores displays by friendly label with a secondary-display fallback.
 2. Select **Check for updates**.
 3. Stable ignores prereleases; Beta accepts stable and prerelease versions.
 4. Confirm that Windows has internet access to GitHub.
-5. If installation fails, keep the existing version running and retry later or download the newer executable from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest).
+5. If installation fails, keep the existing version running and retry later or download the newer executable from the [official releases page](https://github.com/nslvdr/StageSwap/releases/latest).
 
 StageSwap verifies release metadata, filename, SHA-256 information, and any supplied GitHub digest before installation. It retains the previous executable until the replacement reports ready and rolls back a failed startup.
 
@@ -82,7 +82,7 @@ StageSwap verifies release metadata, filename, SHA-256 information, and any supp
 5. Disable verbose logging unless you need to continue testing.
 6. Review the export for device names, paths, or other local details.
 
-Include these details in a [GitHub issue](https://github.com/NatanSlvdr/StageSwap/issues):
+Include these details in a [GitHub issue](https://github.com/nslvdr/StageSwap/issues):
 
 - StageSwap version and update channel;
 - Windows version;

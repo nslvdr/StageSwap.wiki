@@ -111,6 +111,6 @@ Webcam and screen recovery retry only the stored device identities. Other failur
 
 ## Project status
 
-Pull requests are not currently accepted. Submit reproducible problems through the [StageSwap issue tracker](https://github.com/NatanSlvdr/StageSwap/issues) after following the [diagnostic-report checklist](Troubleshooting#collect-a-useful-diagnostic-report).
+Pull requests are not currently accepted. Submit reproducible problems through the [StageSwap issue tracker](https://github.com/nslvdr/StageSwap/issues) after following the [diagnostic-report checklist](Troubleshooting#collect-a-useful-diagnostic-report).
 
 Next: return to [Home](Home), [Settings](Settings), or [Troubleshooting](Troubleshooting).

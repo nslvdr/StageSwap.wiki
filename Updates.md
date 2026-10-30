@@ -27,7 +27,7 @@ Enable **Notify when updates are available** if you want a notification when the
 
 Settings and the saved reference image remain in place. StageSwap accepts the candidate only after checking release metadata, its versioned filename, the SHA-256 sidecar, and any digest supplied by GitHub. The previous executable is retained until the new instance reports ready; startup failure triggers rollback.
 
-If you prefer a manual update, download the newer `StageSwap_win64_vX.Y.Z.exe` from the [official releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest) and open it. Current releases are unsigned.
+If you prefer a manual update, download the newer `StageSwap_win64_vX.Y.Z.exe` from the [official releases page](https://github.com/nslvdr/StageSwap/releases/latest) and open it. Current releases are unsigned.
 
 ## Understand removal choices
 

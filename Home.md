@@ -35,7 +35,7 @@ In **Auto** mode:
 - A secondary screen used for JW Library presentations
 - Zoom with permission to use a camera
 
-[Download the latest StageSwap release](https://github.com/NatanSlvdr/StageSwap/releases/latest). Current releases are unsigned, so continue only when the file came from the official releases page.
+[Download the latest StageSwap release](https://github.com/nslvdr/StageSwap/releases/latest). Current releases are unsigned, so continue only when the file came from the official releases page.
 
 ## Know the boundary
 

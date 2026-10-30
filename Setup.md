@@ -15,7 +15,7 @@ Open JW Library and make sure its presentation can appear on the secondary scree
 
 ## 1. Download safely
 
-1. Open the [official StageSwap releases page](https://github.com/NatanSlvdr/StageSwap/releases/latest).
+1. Open the [official StageSwap releases page](https://github.com/nslvdr/StageSwap/releases/latest).
 2. Download `StageSwap_win64_vX.Y.Z.exe` from the latest release.
 3. Do not use a copy from an email attachment, file-sharing site, or unofficial mirror.
 
