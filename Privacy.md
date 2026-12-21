@@ -8,7 +8,7 @@ Zoom receives the video published by **Stageswap Camera**:
 
 - the webcam in **Camera** mode;
 - the selected secondary screen in **Screen** mode;
-- either source according to reference matching in **Auto** mode; or
+- either source according to reference matching in **Auto** mode, or both live sources when configured still-image PIP is active; or
 - the StageSwap off screen when automatic switching is stopped or the app publisher is absent.
 
 > [!WARNING]

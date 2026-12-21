@@ -22,6 +22,8 @@ The selected screen is compared with the saved reference every 250 ms.
 | Consecutive matches to select webcam | 5 |
 | Consecutive mismatches to select screen | 3 |
 | Source transition | Reversible 500 ms blend |
+| Still-image PIP | Enabled; 45 seconds; webcam main |
+| PIP geometry | Medium 384×216 by default; Mini 320×180 and Large 448×252; 16 px bottom-left margin; 12 px corners |
 
 At the default interval, a changed display requires about 0.75 seconds of consistent mismatch and a returned reference requires about 1.25 seconds of consistent matching. A reading in the opposite direction resets the active debounce counter.
 
@@ -32,7 +34,9 @@ Fallback behavior is:
 - unavailable webcam → configured missing-source placeholder;
 - stopped automatic switching → canonical off screen.
 
-Forced **Camera** and **Screen** modes ignore the reference decision but still use the configured missing-source behavior.
+Forced **Camera**, **Screen**, and **PIP** modes ignore the reference decision. Forced PIP uses the configured main view immediately when both sources are ready and falls back to the available single source otherwise.
+
+When still-image PIP is enabled, Auto also compares each valid 160×90 grayscale sample with the previous stable non-reference sample. Exact visual stability for the selected 30-second, 45-second, 1-minute, 2-minute, or 5-minute delay activates PIP. Motion, a reference match, near-black or missing capture, unavailable webcam, configuration changes, stopped automation, or a forced mode resets the interval. A paused video cannot be distinguished from an image and qualifies. Entering and leaving PIP uses a reversible 500 ms blend.
 
 ## Display selection and discovery
 

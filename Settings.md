@@ -48,7 +48,7 @@ Discovery and recovery are separate. Recovery retries the stored display; it doe
 
 Tell **Auto** what the screen JW Library shows when no media is playing.
 
-![Reference-image settings with the saved idle view and matching controls](assets/settings-matching.png)
+![Reference-image settings with the saved idle view, matching controls, and still-image PIP options](assets/settings-matching.png)
 
 *Compare the saved image with today's idle view before changing the similarity threshold.*
 
@@ -56,6 +56,18 @@ Tell **Auto** what the screen JW Library shows when no media is playing.
 - **Import image…** loads an existing suitable image.
 - **Required similarity** controls how closely the current screen must resemble the saved image to count as no media.
 - **Reset 98%** restores the default threshold.
+
+### Picture-in-picture
+
+Enable **Use automatically for still images** when a presentation image may remain visible long enough that the Zoom audience should also see the speaker. In **Auto**, StageSwap waits for a non-reference screen to remain visually unchanged, then shows both live feeds. Select **PIP** under **Output mode** to show the configured layout immediately without waiting for the timer.
+
+- Choose 30 seconds, 45 seconds, 1 minute, 2 minutes, or 5 minutes. The default is 45 seconds.
+- Choose **Webcam full screen** for a secondary-screen inset, or **Secondary screen full screen** for a webcam inset. Webcam full screen is the default, and this direction applies to automatic and forced PIP.
+- Choose **Mini** (320×180), **Medium** (384×216), or **Large** (448×252). Medium is the default.
+- Any screen movement restarts the timer. Resumed video exits PIP and returns to the normal full-screen presentation.
+- A paused video is visually still and therefore qualifies. Camera, Screen, and PIP modes always remain forced.
+
+The automatic still-image behavior is enabled by default with a 45-second delay, Medium inset, and webcam main view. PIP requires both feeds for the full composition and falls back safely when only one is available.
 
 Leave 98% unchanged until you have confirmed the selected display and captured a clean, current reference. If Auto switches incorrectly, replace a stale reference before adjusting the threshold in small steps.
 

@@ -21,10 +21,13 @@ If any check fails, keep automatic switching stopped and follow [Troubleshooting
 | **Auto** | Webcam while the secondary screen matches the reference; secondary screen when the view changes enough to indicate media | Normal meetings |
 | **Camera** | Selected webcam continuously; reference image is ignored | Testing or temporarily forcing the webcam |
 | **Screen** | Selected secondary screen continuously; reference image is ignored | Testing or temporarily forcing the presentation screen |
+| **PIP** | Configured webcam-main or screen-main composition immediately; reference and still-image timer are ignored | Keeping both live feeds visible on demand |
 
 Changing output mode does not start stopped automation. Select **Start automatic switching** when you are ready to publish live output.
 
 StageSwap deliberately waits for consistent readings before changing sources. With default settings, three different readings select the screen and five matching readings return to the webcam, with a reversible blend between them.
+
+For long-running presentation images, the default still-image PIP behavior shows both feeds after 45 seconds with the webcam as the main view and the screen in a Medium inset. Change or disable it in **Settings → Reference image**. A resumed video or other movement restores the normal full-screen presentation. Because StageSwap only observes pixels, a paused video also counts as a still image.
 
 > [!WARNING]
 > Anything visible on the selected secondary screen can appear in Zoom while **Auto** or **Screen** is active. Close private windows and check **Zoom output** before the meeting.

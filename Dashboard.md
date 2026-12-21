@@ -33,7 +33,7 @@ The FPS values belong to the always-running pipelines, not to dashboard animatio
 ## Main controls
 
 - **Start automatic switching / Stop automatic switching** — starts or stops live publishing. Stopped output is the StageSwap off screen.
-- **Output mode: Auto / Camera / Screen** — chooses automatic detection or forces one source.
+- **Output mode: Auto / Camera / Screen / PIP** — chooses automatic detection, forces one source, or immediately forces the configured picture-in-picture layout.
 - **Capture reference image** — opens capture, review, and confirmation; it does not replace the saved image without confirmation.
 - **Rescan screens** — searches connected displays for the saved reference and requires the same winning display twice.
 - **Settings** — opens General, Webcam, Secondary screen, Reference image, Updates, and Diagnostics.
